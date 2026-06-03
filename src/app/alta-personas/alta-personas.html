@@ -1,0 +1,48 @@
+<H2>Usuarios.</H2>
+
+<div class="contenedorRegistroUsuarios">
+
+    <form (ngSubmit)="agregarPersona()">
+        <label>Nombre o nombres</label><br>
+        <input type="text" [(ngModel)]="persona.nombre" name="nombre"><br>
+
+        <label>Apellido paterno</label><br>
+        <input type="text" [(ngModel)]="persona.apellidoPaterno" name="apellidoPaterno" (keydown.space)="$event.preventDefault()"/><br>
+
+        <label>Apellido materno</label><br>
+        <input type="text" [(ngModel)]="persona.apellidoMaterno" name="apellidoMaterno" (keydown.space)="$event.preventDefault()"/><br>
+    
+        <label>Edad</label><br>
+        <input type="number" [(ngModel)]="persona.edad" name="edad"><br>
+
+        <label>Correo electrónico</label><br>
+        <input type="email" [(ngModel)]="persona.correoElectronico" name="correoElectronico"><br>
+        
+        <button type="submit">Agregar</button>
+    </form>
+</div>
+
+<div class="contenedorTablaPersonas">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido paterno</th>
+                <th>Apellido materno</th>
+                <th>Edad</th>
+                <th>Correo electrónico</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let p of obtenerPersonas(); let i = index" (click)="seleccionarPersona(i)"> 
+                <td>{{ p.nombre }} </td>
+                <td>{{ p.apellidoPaterno }}</td>
+                <td>{{ p.apellidoMaterno }}</td>
+                <td>{{ p.edad }}</td>
+                <td>{{ p.correoElectronico }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <i class="bi bi-trash"></i>
+</div>

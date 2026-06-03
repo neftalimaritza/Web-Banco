@@ -1,0 +1,68 @@
+<h2> Usuario:
+    {{ obtenerPersona().nombre }}
+    {{ obtenerPersona().apellidoPaterno }}
+    {{ obtenerPersona().apellidoMaterno }}
+</h2>
+
+<div class="contenedorRegistroTarjetas">
+    <form (ngSubmit)="agregarTarjeta()">
+
+        <label>Tipo de tarjeta</label><br>
+        <select [(ngModel)]="tarjeta.tipoTarjeta" name="tipoTarjeta">
+            <option value="Crédito">Crédito</option>
+            <option value="Débito">Débito</option>
+        </select><br>
+
+        <div class="fila">
+            <div class="campo">
+                <label>Número de tarjeta</label>
+                <input type="text" [(ngModel)]="tarjeta.numeroTarjeta" name="numeroTarjeta" maxlength="16" (keypress)="soloNumeros($event)">
+            </div>
+            <div class="campo">
+                <label>NIP de tarjeta</label>
+                <input type="password" [(ngModel)]="tarjeta.nipTarjeta" name="nipTarjeta">
+            </div>
+            <div class="campo">
+                <label>CVV de tarjeta</label>
+                <input type="password" [(ngModel)]="tarjeta.cvvTarjeta" name="cvvTarjeta">
+            </div>
+            <div class="campo">
+                <label>Fecha vencimiento de tarjeta</label>
+                <input type="month" [(ngModel)]="tarjeta.fechaVencimientoTarjeta" name="fechaVencimientoTarjeta">
+            </div>
+        </div>
+
+        <button type="submit">Agregar tarjeta</button>
+
+    </form>
+</div>
+
+<br>
+
+<div class="contenedorTarjetas">
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de tarjeta</th>
+                <th>Número de tarjeta</th>
+                <th>Nip de tarjeta</th>
+                <th>CVV de tarjeta</th>
+                <th>Fecha vencimiento de tarjeta</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor=" let t of obtenerPersona().tarjetas; let i = index">
+                <td>{{ t.tipoTarjeta }}</td>
+                <td>{{ t.numeroTarjeta }}</td>
+                <td>{{ '*'.repeat(t.nipTarjeta.length) }}</td>
+                <td>{{ '*'.repeat(t.cvvTarjeta.length) }}</td>
+                <td>{{ t.fechaVencimientoTarjeta }}</td>
+                <td><button (click)="eliminarTarjeta(i)">Eliminar</button></td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
