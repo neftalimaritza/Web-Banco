@@ -1,8 +1,4 @@
-<h2> Usuario:
-    {{ obtenerPersona().nombre }}
-    {{ obtenerPersona().apellidoPaterno }}
-    {{ obtenerPersona().apellidoMaterno }}
-</h2>
+<h2> Usuario: </h2>
 
 <div class="contenedorRegistroTarjetas">
     <form (ngSubmit)="agregarTarjeta()">
@@ -28,7 +24,7 @@
             </div>
             <div class="campo">
                 <label>Fecha vencimiento de tarjeta</label>
-                <input type="month" [(ngModel)]="tarjeta.fechaVencimientoTarjeta" name="fechaVencimientoTarjeta">
+                <input type="month" [(ngModel)]="tarjeta.fechaVencimiento" name="fechaVencimiento">
             </div>
         </div>
 
@@ -52,15 +48,15 @@
         </thead>
 
         <tbody>
-            <tr *ngFor=" let t of obtenerPersona().tarjetas; let i = index">
+            <tr *ngFor=" let t of tarjetas; let i = index">
                 <td>{{ t.tipoTarjeta }}</td>
                 <td>{{ t.numeroTarjeta }}</td>
                 <td>{{ '*'.repeat(t.nipTarjeta.length) }}</td>
                 <td>{{ '*'.repeat(t.cvvTarjeta.length) }}</td>
-                <td>{{ t.fechaVencimientoTarjeta }}</td>
-                <td><button (click)="eliminarTarjeta(i)">Eliminar</button></td>
+                <td>{{ t.fechaVencimiento }}</td>
+                <td><button class="buttonEmoji "type="button" (click)="eliminarTarjeta(i)">🗑️</button></td>
+                <td><button class="buttonEmoji "type="button" (click)="editarTarjeta(i)">✏️</button></td>
             </tr>
-
         </tbody>
 
     </table>

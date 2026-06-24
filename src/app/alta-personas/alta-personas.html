@@ -1,4 +1,4 @@
-<H2>Usuarios.</H2>
+<H2>Alta de personas.</H2>
 
 <div class="contenedorRegistroUsuarios">
 
@@ -31,18 +31,22 @@
                 <th>Apellido materno</th>
                 <th>Edad</th>
                 <th>Correo electrónico</th>
+                <th>ID</th>
             </tr>
         </thead>
 
         <tbody>
-            <tr *ngFor="let p of obtenerPersonas(); let i = index" (click)="seleccionarPersona(i)"> 
-                <td>{{ p.nombre }} </td>
+            <tr *ngFor="let p of personas; let i = index"> 
+                <td>{{ p.nombres }}</td>
                 <td>{{ p.apellidoPaterno }}</td>
                 <td>{{ p.apellidoMaterno }}</td>
                 <td>{{ p.edad }}</td>
                 <td>{{ p.correoElectronico }}</td>
+                <td>{{ p.idPersona }}</td>
+                <td><button class="buttonEmoji" type="button" (click)="eliminarPersona(i)">🗑️</button></td>
+                <td><button class="buttonEmoji" type="button" (click)="editarPersona(i)">✏️</button></td>
+                <td><button class="buttonEmoji" type="button" (click)="irATarjetas(p.idPersona)">💳</button></td>
             </tr>
         </tbody>
     </table>
-    <i class="bi bi-trash"></i>
 </div>
